@@ -22,7 +22,7 @@ import {
   Plus,
   Trash,
 } from "lucide-react";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/nextjs";
 
 interface ItemProps {
   id?: Id<"documents">;

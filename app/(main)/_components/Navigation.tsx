@@ -20,6 +20,14 @@ import {
   Search,
   Settings,
   Trash,
+  Home,
+  Sparkles,
+  Inbox,
+  Users,
+  FileText,
+  Palette,
+  StickyNote,
+  UserPlus,
 } from "lucide-react";
 import {
   Popover,
@@ -154,27 +162,110 @@ const Navigation = () => {
         >
           <ChevronsLeft className="h-6 w-6" />
         </div>
+
+        {/* User Account & Search */}
         <div>
           <UserItem />
           <Item label="Search" icon={Search} isSearch onClick={search.onOpen} />
-          <Item label="Settings" icon={Settings} onClick={settings.onOpen} />
-          <Item onClick={handleCreate} label="New page" icon={PlusCircle} />
         </div>
+
+        {/* Quick Access Section */}
         <div className="mt-4">
-          <DocumentList />
-          <Item onClick={handleCreate} icon={Plus} label="Add a page" />
-          <Popover>
-            <PopoverTrigger className="mt-4 w-full">
-              <Item label="Trash" icon={Trash} />
-            </PopoverTrigger>
-            <PopoverContent
-              side={isMobile ? "bottom" : "right"}
-              className="w-72 p-0"
-            >
-              <TrashBox />
-            </PopoverContent>
-          </Popover>
+          <p className="px-3 text-xs font-semibold uppercase text-muted-foreground">
+            Quick Access
+          </p>
+          <div className="mt-1">
+            <Item 
+              label="Home" 
+              icon={Home} 
+              onClick={() => router.push("/home")}
+            />
+            <Item 
+              label="NovaNote AI" 
+              icon={Sparkles} 
+              onClick={() => router.push("/ai")}
+            />
+            <Item 
+              label="Inbox" 
+              icon={Inbox} 
+              onClick={() => router.push("/inbox")}
+            />
+          </div>
         </div>
+
+        {/* Workspace Section */}
+        <div className="mt-4">
+          <p className="px-3 text-xs font-semibold uppercase text-muted-foreground">
+            Workspace
+          </p>
+          <div className="mt-1">
+            <Item onClick={handleCreate} label="New Page" icon={PlusCircle} />
+            <Item 
+              label="NovaCollab" 
+              icon={Users} 
+              onClick={() => router.push("/collab")}
+            />
+            <Item 
+              label="Templates" 
+              icon={FileText} 
+              onClick={() => router.push("/templates")}
+            />
+          </div>
+        </div>
+
+        {/* My Notes Section */}
+        <div className="mt-4">
+          <p className="px-3 text-xs font-semibold uppercase text-muted-foreground">
+            My Notes
+          </p>
+          <div className="mt-1">
+            <DocumentList />
+            <Item onClick={handleCreate} icon={Plus} label="Add a page" />
+          </div>
+        </div>
+
+        {/* NovaNote Apps Section */}
+        <div className="mt-4">
+          <p className="px-3 text-xs font-semibold uppercase text-muted-foreground">
+            NovaNote Apps
+          </p>
+          <div className="mt-1">
+            <Item 
+              label="NovaDraw" 
+              icon={Palette} 
+              onClick={() => router.push("/apps/draw")}
+            />
+            <Item 
+              label="NovaSticks" 
+              icon={StickyNote} 
+              onClick={() => router.push("/apps/sticks")}
+            />
+          </div>
+        </div>
+
+        {/* Bottom Section */}
+        <div className="mt-auto pb-4">
+          <div className="border-t border-border/40 pt-4">
+            <Item label="Settings" icon={Settings} onClick={settings.onOpen} />
+            <Popover>
+              <PopoverTrigger className="w-full">
+                <Item label="Trash" icon={Trash} />
+              </PopoverTrigger>
+              <PopoverContent
+                side={isMobile ? "bottom" : "right"}
+                className="w-72 p-0"
+              >
+                <TrashBox />
+              </PopoverContent>
+            </Popover>
+            <Item 
+              label="Invite Members" 
+              icon={UserPlus} 
+              onClick={() => toast.info("Invite members feature coming soon!")}
+            />
+          </div>
+        </div>
+
         <div
           onMouseDown={handleMouseDown}
           onClick={resetWidth}

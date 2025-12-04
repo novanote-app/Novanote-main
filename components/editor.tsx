@@ -16,7 +16,6 @@ interface EditorProps {
 
 const Editor = ({ onChange, initialContent, editable }: EditorProps) => {
   const { resolvedTheme } = useTheme();
-
   const { edgestore } = useEdgeStore();
 
   const handleUpload = async (file: File) => {

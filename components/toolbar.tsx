@@ -11,7 +11,8 @@ import { useCoverImage } from "@/hooks/useCoverImage";
 import { Button } from "./ui/button";
 import TextareaAutosize from "react-textarea-autosize";
 import { IconPicker } from "./icon-picker";
-import { ImageIcon, Smile, X } from "lucide-react";
+import { ImageIcon, Smile, X, Sparkles } from "lucide-react";
+import { useAIMenu } from "@/hooks/useAIMenu";
 
 interface ToolbarProps {
   initialData: Doc<"documents">;
@@ -27,6 +28,7 @@ export const Toolbar = ({ initialData, preview }: ToolbarProps) => {
   const update = useMutation(api.documents.update);
   const removeIcon = useMutation(api.documents.removeIcon);
   const coverImage = useCoverImage();
+  const aiMenu = useAIMenu();
 
   const enableInput = () => {
     if (preview) return;
@@ -112,6 +114,17 @@ export const Toolbar = ({ initialData, preview }: ToolbarProps) => {
           >
             <ImageIcon className="mr-2 h-4 w-4" />
             Add Cover
+          </Button>
+        )}
+        {!preview && (
+          <Button
+            onClick={() => aiMenu.onOpen(initialData.title)}
+            className="text-xs text-muted-foreground"
+            variant="outline"
+            size="sm"
+          >
+            <Sparkles className="mr-2 h-4 w-4" />
+            AI Assistant
           </Button>
         )}
       </div>

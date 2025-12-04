@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { ModeToggle } from "@/components/mode-toggle";
 import { useConvexAuth } from "convex/react";
-import { SignInButton, UserButton } from "@clerk/clerk-react";
+import { SignInButton, UserButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/spinner";
 import Link from "next/link";
@@ -27,12 +27,12 @@ export const Navbar = () => {
           {isLoading && <Spinner />}
           {!isLoading && !isAuthenticated && (
             <>
-              <SignInButton mode="modal">
+              <SignInButton mode="redirect" fallbackRedirectUrl="/documents">
                 <Button variant="ghost" size="sm">
                   Log In
                 </Button>
               </SignInButton>
-              <SignInButton mode="modal">
+              <SignInButton mode="redirect" fallbackRedirectUrl="/documents">
                 <Button size="sm">Get Zotion Free</Button>
               </SignInButton>
             </>
